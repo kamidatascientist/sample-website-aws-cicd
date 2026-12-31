@@ -28,5 +28,5 @@ def test_workflow_deploys_only_from_main():
       workflow = (ROOT / ".github/workflows/ci-cd.yml").read_text(encoding="utf-8")
       assert "eu-north-1" in workflow
       assert "refs/heads/main" in workflow
-      assert "id-token: write" in workflow
+      assert "secrets.AWS_ACCESS_KEY_ID" in workflow
   
