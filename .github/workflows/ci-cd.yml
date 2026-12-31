@@ -46,17 +46,16 @@ jobs:
       url: http://${{ vars.AWS_S3_BUCKET }}.s3-website.eu-north-1.amazonaws.com
     permissions:
       contents: read
-      id-token: write
     steps:
       - name: Check out code
         uses: actions/checkout@v4
 
-      - name: Configure AWS credentials via OIDC
+      - name: Configure AWS credentials from secrets
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-region: eu-north-1
-          role-session-name: github-actions-sample-website
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
       - name: Sync website to S3
         run: |
