@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ShopNova — a static e-commerce store frontend deployed to AWS with GitHub Actions CI/CD." />
+  <title>ShopNova — Online Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announce">Free shipping on orders over $50 &nbsp;·&nbsp; Winter Sale — up to 40% off</div>
+
+  <header class="nav">
+    <a class="brand" href="#"><span class="logo">S</span> ShopNova</a>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="Search headphones, shoes, watches…" aria-label="Search products" />
+    </div>
+    <nav class="links">
+      <a href="#products">Shop</a>
+      <a href="#categories">Categories</a>
+      <a href="#deals">Deals</a>
+    </nav>
+    <button id="cartBtn" class="cart" type="button" aria-label="Cart">🛒 <span id="cartCount" class="badge">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Winter Collection 2026</p>
+        <h1>Everything you love,<br />delivered fast.</h1>
+        <p class="lead">Headphones, sneakers, watches and more — a beautiful static storefront, deployed to AWS through GitHub Actions CI/CD.</p>
+        <div class="actions">
+          <a class="primary" href="#products">Shop now</a>
+          <a class="secondary" href="#deals">Today's deals</a>
+        </div>
+        <div class="hero-stats">
+          <span><strong>50k+</strong> happy customers</span>
+          <span><strong>4.9★</strong> average rating</span>
+          <span><strong>24h</strong> fast dispatch</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-card big">🎧</div>
+        <div class="hero-card">👟</div>
+        <div class="hero-card">⌚</div>
+        <div class="hero-card">🕶️</div>
+      </div>
+    </section>
+
+    <section class="perks">
+      <div>🚚 <strong>Free shipping</strong><span>On orders over $50</span></div>
+      <div>↩️ <strong>Easy returns</strong><span>30-day return policy</span></div>
+      <div>🔒 <strong>Secure checkout</strong><span>Protected payments</span></div>
+      <div>🎧 <strong>24/7 support</strong><span>We are here to help</span></div>
+    </section>
+
+    <section id="categories" class="section">
+      <div class="section-head">
+        <h2>Shop by category</h2>
+        <div id="filters" class="filters">
+          <button class="chip active" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="electronics" type="button">Electronics</button>
+          <button class="chip" data-filter="fashion" type="button">Fashion</button>
+          <button class="chip" data-filter="home" type="button">Home</button>
+          <button class="chip" data-filter="beauty" type="button">Beauty</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="section-head">
+        <h2>Featured products</h2>
+        <label class="sort">Sort
+          <select id="sortSelect">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="rating">Top rated</option>
+          </select>
+        </label>
+      </div>
+      <div id="productGrid" class="grid"></div>
+      <p id="emptyMsg" class="empty" hidden>No products match your search. Try another keyword.</p>
+    </section>
+
+    <section id="deals" class="deal">
+      <div>
+        <p class="eyebrow light">Deal of the day</p>
+        <h2>Extra 20% off electronics</h2>
+        <p>Use code <strong>NOVA20</strong> at checkout. Ends soon — static demo, no real checkout.</p>
+      </div>
+      <div class="countdown" aria-label="Deal countdown">
+        <span><strong id="cdH">12</strong>hrs</span>
+        <span><strong id="cdM">00</strong>min</span>
+        <span><strong id="cdS">00</strong>sec</span>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <h2>Get 10% off your first order</h2>
+      <p>Join the ShopNova newsletter for new drops and member-only deals.</p>
+      <form id="newsletterForm">
+        <input type="email" required placeholder="you@example.com" aria-label="Email address" />
+        <button class="primary" type="submit">Subscribe</button>
+      </form>
+      <p id="newsletterMsg" class="message" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div><strong>ShopNova</strong><p>Static e-commerce frontend sample, hosted on Amazon S3 (eu-north-1) and deployed by GitHub Actions.</p></div>
+      <div><strong>Shop</strong><a href="#products">Featured</a><a href="#categories">Categories</a><a href="#deals">Deals</a></div>
+      <div><strong>Help</strong><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Support</a></div>
+      <div><strong>Company</strong><a href="#">About</a><a href="#">Careers</a><a href="#">Contact</a></div>
+    </div>
+    <p class="copy">© 2026 ShopNova — demo storefront. Products and prices are sample data.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
